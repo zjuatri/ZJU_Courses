@@ -179,6 +179,7 @@ class TopoSlicer:
             seen.add(key)
             self._sections[face] = section
         layer = Layer(z)
+        layer.segments = [section[0] for section in self._sections.values()]
         for seed in faces:
             if seed.used:
                 continue

@@ -50,7 +50,7 @@ def benchmark(model, thickness):
 def main():
     parser = argparse.ArgumentParser(description="第五章三种 STL 截交算法比较")
     parser.add_argument("stl", nargs="?", type=Path,
-                        default=Path(__file__).resolve().parent.parent / "3DP-asc.STL")
+                        default=Path(__file__).resolve().parent.parent / "stl" / "3DP-asc.STL")
     parser.add_argument("--layer-thickness", nargs="+", type=float, default=[2.0, 1.0, 0.5])
     args = parser.parse_args()
     model = StlModel().readStlFile(args.stl)

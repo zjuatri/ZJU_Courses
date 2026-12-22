@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#121b28">
+  <title>3D 打印路径规划</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="回到演示首页">
+      <img src="/mark.svg" alt=""><span><strong>3D 打印路径规划</strong><small>计算机辅助制造 · 课程演示</small></span>
+    </a>
+    <div class="top-actions">
+      <div class="model-control">
+        <label for="model">演示模型</label><select id="model" aria-label="演示模型"><option>正在载入模型…</option></select>
+      </div>
+      <label class="button top-secondary" for="upload" tabindex="0" id="upload-label">上传 STL</label>
+      <input id="upload" type="file" accept=".stl" hidden>
+      <button id="settings" class="button top-secondary">工艺参数</button>
+      <button id="run" class="button primary">生成路径 <span aria-hidden="true">→</span></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="masthead">
+      <span class="status" id="status" role="status">连接本地后端</span>
+      <a id="download" class="button neutral disabled" aria-disabled="true" download>下载 G-code <span aria-hidden="true">↓</span></a>
+    </div>
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <div class="workspace">
+      <aside class="rail" aria-label="答辩功能">
+        <div class="rail-head"><span>演示流程</span><span>10 项</span></div>
+        <nav id="stages"></nav>
+      </aside>
+      <section class="canvas-panel" aria-labelledby="view-title">
+        <div class="canvas-header">
+          <div><div class="view-heading" id="view-title">几何预览</div><div class="view-sub" id="model-caption">等待模型</div></div>
+          <div class="view-actions">
+            <div class="segmented dark" aria-label="视角">
+              <button data-view="3d" aria-pressed="true">3D 模型</button><button data-view="2d" aria-pressed="false">2D 剖面</button>
+            </div>
+            <button class="reset" id="reset-view" title="重置视角" aria-label="重置视角">⟲</button>
+          </div>
+        </div>
+        <div class="viewport" id="viewport">
+          <canvas id="scene" aria-label="可旋转的模型与当前切片几何" tabindex="0"></canvas>
+          <div id="scene-overlay" class="scene-overlay"><span class="loader"></span><strong>正在准备演示</strong><span>将显示 STL 与当前层结果</span></div>
+          <div id="canvas-tag" class="canvas-tag" hidden></div>
+          <div id="canvas-hint" class="canvas-hint">拖动旋转 · 滚轮缩放</div>
+          <div class="axis-key" id="axis-key" aria-hidden="true"><span>X</span><span>Y</span><span>Z</span></div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="layer-control">
+          <div class="layer-copy"><strong id="layer-label">当前层 —</strong><span id="height-label">Z —</span></div>
+          <button class="step" id="layer-prev" title="上一层" aria-label="上一层">‹</button>
+          <input id="layer" type="range" aria-label="切片层号" min="0" max="0" value="0" disabled>
+          <button class="step" id="layer-next" title="下一层" aria-label="下一层">›</button>
+        </div>
+      </section>
+      <aside class="detail" id="details" aria-label="当前步骤参数与结果"></aside>
+    </div>
+    <footer><span id="footer-model">—</span><span id="footer-stats">—</span><span>课程第 1–11 章</span></footer>
+  </main>
+
+  <dialog id="parameter-dialog">
+    <form id="parameter-form">
+      <div class="dialog-title"><div><h2>工艺参数</h2><p>应用后以当前模型重新生成路径。</p></div><button type="button" id="close-dialog" class="plain" aria-label="关闭">×</button></div>
+      <div id="parameter-fields"></div>
+      <div class="dialog-actions"><button class="button neutral" type="button" id="cancel-dialog">取消</button><button class="button primary" type="submit">应用并生成</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

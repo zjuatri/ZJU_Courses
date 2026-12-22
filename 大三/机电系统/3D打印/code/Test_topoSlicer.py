@@ -6,7 +6,7 @@ from StlModel import StlModel
 
 
 def main():
-    path = Path(__file__).resolve().parent.parent / "3DP-asc.STL"
+    path = Path(__file__).resolve().parent.parent / "stl" / "3DP-asc.STL"
     layerThks = [10, 5, 2]
     model = StlModel().readStlFile(path)
     print("面片数：", model.getFacetNumber())

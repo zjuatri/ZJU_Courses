@@ -9,7 +9,7 @@ from StlModel import StlModel
 def main():
     parser = argparse.ArgumentParser(description="STL 切片、SLC 导出与 VTK 可视化")
     parser.add_argument("stl", nargs="?", type=Path,
-                        default=Path(__file__).resolve().parent.parent / "vase.STL",
+                        default=next((Path(__file__).resolve().parent.parent / "stl").rglob("vase.STL")),
                         help="STL 文件路径（默认仓库中的 vase.STL）")
     parser.add_argument("--layer-thickness", type=float, default=10.0, help="切片厚度")
     parser.add_argument("--algorithm", choices=("brutal", "sweep", "match", "combine", "topo"), default="sweep")
